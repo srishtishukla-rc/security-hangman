@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RingCentral Signal Shield Arena</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="command-bar" aria-label="Game header">
+        <div class="brand-pack">
+          <div class="brand-mark" aria-hidden="true">RC</div>
+          <div>
+            <p class="eyebrow">Employee security awareness arena</p>
+            <h1>RingCentral Signal Shield Arena</h1>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="secondary-button" id="resetButton" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 4v6h6"></path>
+              <path d="M20 12a8 8 0 1 1-2.34-5.66L4 20"></path>
+            </svg>
+            Start over
+          </button>
+        </div>
+      </section>
+
+      <section class="arena-grid" aria-label="Security challenge arena">
+        <aside class="left-rail" aria-label="Operations view">
+          <section class="ops-visual" id="opsVisual" aria-label="Security operations map">
+            <div class="visual-header">
+              <div>
+                <p class="eyebrow">Signal map</p>
+                <strong id="mapStatus">Ready</strong>
+              </div>
+              <span id="riskChip">Risk 0%</span>
+            </div>
+
+            <svg class="network-map" viewBox="0 0 360 300" role="img" aria-labelledby="mapTitle mapDesc">
+              <title id="mapTitle">Network defense map</title>
+              <desc id="mapDesc">A stylized security operations map that reacts to game risk.</desc>
+              <defs>
+                <linearGradient id="shieldGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00c2a8"></stop>
+                  <stop offset="48%" stop-color="#f5c84c"></stop>
+                  <stop offset="100%" stop-color="#ff7a1a"></stop>
+                </linearGradient>
+              </defs>
+              <path class="map-line" d="M58 74 C130 28, 215 28, 300 86"></path>
+              <path class="map-line" d="M72 222 C128 170, 212 164, 286 214"></path>
+              <path class="map-line" d="M86 90 L178 150 L282 94"></path>
+              <path class="map-line" d="M88 210 L178 150 L278 210"></path>
+              <circle class="map-node node-a" cx="58" cy="74" r="16"></circle>
+              <circle class="map-node node-b" cx="300" cy="86" r="16"></circle>
+              <circle class="map-node node-c" cx="72" cy="222" r="16"></circle>
+              <circle class="map-node node-d" cx="286" cy="214" r="16"></circle>
+              <circle class="map-core" cx="178" cy="150" r="44"></circle>
+              <path class="shield" d="M178 94 L229 116 V154 C229 198 202 229 178 238 C154 229 127 198 127 154 V116 Z"></path>
+              <path class="shield-cut" d="M156 153 L172 169 L204 132"></path>
+              <circle class="pulse-ring ring-one" cx="178" cy="150" r="68"></circle>
+              <circle class="pulse-ring ring-two" cx="178" cy="150" r="96"></circle>
+            </svg>
+          </section>
+
+          <section class="mission-panel" aria-label="Mission progress">
+            <div class="panel-title">
+              <p class="eyebrow">Mission deck</p>
+              <strong id="roundLabel">0 / 0</strong>
+            </div>
+            <div class="mission-track" id="missionTrack"></div>
+          </section>
+        </aside>
+
+        <section class="stage" aria-live="polite">
+          <section class="setup-panel" id="setupPanel">
+            <div class="setup-copy">
+              <p class="eyebrow">Security team challenge</p>
+              <h2>Stop the breach before the board goes critical.</h2>
+              <p>Compete as a squad through realistic workday incidents, rapid decisions, and short security debriefs.</p>
+            </div>
+
+            <form class="setup-form" id="setupForm">
+              <label class="input-label" for="playerName">Player name</label>
+              <input id="playerName" name="playerName" type="text" maxlength="24" autocomplete="name" placeholder="Enter your name">
+
+              <fieldset class="squad-field">
+                <legend>Squad</legend>
+                <label class="squad-card">
+                  <input type="radio" name="squad" value="Trust Ops" checked>
+                  <span>Trust Ops</span>
+                  <small>Policy and risk</small>
+                </label>
+                <label class="squad-card">
+                  <input type="radio" name="squad" value="Product Guard">
+                  <span>Product Guard</span>
+                  <small>Build secure</small>
+                </label>
+                <label class="squad-card">
+                  <input type="radio" name="squad" value="Customer Shield">
+                  <span>Customer Shield</span>
+                  <small>Protect calls</small>
+                </label>
+                <label class="squad-card">
+                  <input type="radio" name="squad" value="Revenue Watch">
+                  <span>Revenue Watch</span>
+                  <small>Stop fraud</small>
+                </label>
+              </fieldset>
+
+              <label class="input-label" for="difficultySelect">Difficulty</label>
+              <select id="difficultySelect" name="difficulty">
+                <option value="competitive" selected>Competitive</option>
+                <option value="sprint">Sprint</option>
+                <option value="championship">Championship</option>
+              </select>
+
+              <button class="primary-button" type="submit">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 3l14 9-14 9z"></path>
+                </svg>
+                Launch run
+              </button>
+            </form>
+          </section>
+
+          <section class="game-panel" id="gamePanel" hidden>
+            <div class="hud-row" aria-label="Current run statistics">
+              <div class="hud-tile">
+                <span>Timer</span>
+                <strong id="timer">00:00</strong>
+              </div>
+              <div class="hud-tile">
+                <span>Score</span>
+                <strong id="score">0</strong>
+              </div>
+              <div class="hud-tile">
+                <span>Combo</span>
+                <strong id="combo">0x</strong>
+              </div>
+              <div class="hud-tile">
+                <span>Accuracy</span>
+                <strong id="accuracy">100%</strong>
+              </div>
+            </div>
+
+            <div class="risk-meter" aria-label="Risk meter">
+              <div class="risk-fill" id="riskFill"></div>
+            </div>
+
+            <article class="challenge-card">
+              <div class="challenge-meta">
+                <span id="categoryLabel">Category</span>
+                <span id="severityLabel">Severity</span>
+              </div>
+              <h2 id="challengeTitle">Challenge title</h2>
+              <p id="scenarioText">Scenario text</p>
+
+              <div class="evidence-list" id="evidenceList" aria-label="Evidence"></div>
+              <div class="decision-grid" id="decisionGrid" aria-label="Decision options"></div>
+            </article>
+
+            <div class="action-row">
+              <button class="secondary-button" id="hintButton" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1.5 1.6-1.5 2.5h-4c0-.9-.7-1.8-1.5-2.5z"></path>
+                </svg>
+                Hint -80
+              </button>
+              <button class="primary-button" id="nextButton" type="button" disabled>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M13 6l6 6-6 6"></path>
+                </svg>
+                Next incident
+              </button>
+            </div>
+
+            <section class="feedback-panel" id="feedbackPanel" hidden>
+              <p class="eyebrow" id="feedbackLabel">Debrief</p>
+              <h3 id="feedbackTitle">Decision result</h3>
+              <p id="feedbackText"></p>
+              <p id="coachingText"></p>
+            </section>
+          </section>
+
+          <section class="results-panel" id="resultsPanel" hidden>
+            <p class="eyebrow">Run debrief</p>
+            <h2 id="resultTitle">Run complete</h2>
+            <div class="result-stats" id="resultStats"></div>
+            <div class="result-badges" id="resultBadges"></div>
+            <div class="result-actions">
+              <button class="primary-button" id="playAgainButton" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 4v6h6"></path>
+                  <path d="M20 12a8 8 0 1 1-2.34-5.66L4 20"></path>
+                </svg>
+                Play again
+              </button>
+              <button class="secondary-button" id="exportButton" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 3v12"></path>
+                  <path d="M7 10l5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
+                </svg>
+                Export report
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <aside class="right-rail" aria-label="Competition board">
+          <section class="leaderboard-panel">
+            <div class="panel-title">
+              <p class="eyebrow">Leaderboard</p>
+              <button class="text-button" id="clearBoardButton" type="button">Clear</button>
+            </div>
+            <ol class="leaderboard" id="leaderboard"></ol>
+          </section>
+
+          <section class="team-panel">
+            <div class="panel-title">
+              <p class="eyebrow">Squad standings</p>
+              <strong id="squadCount">0 squads</strong>
+            </div>
+            <div class="squad-standings" id="squadStandings"></div>
+          </section>
+
+          <section class="badge-panel">
+            <div class="panel-title">
+              <p class="eyebrow">Badges</p>
+              <strong id="badgeCount">0 / 0</strong>
+            </div>
+            <div class="badge-list" id="badgeList"></div>
+          </section>
+        </aside>
+      </section>
+
+      <footer>
+        Sample scenarios use public RingCentral Trust Center themes plus general employee security practices. Replace examples with approved internal policy language before compliance use.
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
